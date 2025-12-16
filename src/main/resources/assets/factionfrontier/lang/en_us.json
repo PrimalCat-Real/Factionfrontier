@@ -1,0 +1,10 @@
+{
+  "itemGroup.factionfrontier": "Example Mod Tab",
+  "block.factionfrontier.example_block": "Example Block",
+  "item.factionfrontier.example_item": "Example Item",
+
+
+  "tooltip.factionfrontier.requirement": "Требования",
+  "message.factionfrontier.requirement_not_met": "У вас недостаточно навыков",
+  "message.factionfrontier.requirement_not_met2": "Skill issue"
+}
