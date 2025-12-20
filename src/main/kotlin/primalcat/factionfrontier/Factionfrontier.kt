@@ -16,7 +16,9 @@ import primalcat.factionfrontier.commands.FactionCommand
 import primalcat.factionfrontier.data.attachment.PlayerFactionAttachment
 import primalcat.factionfrontier.listeners.ActionListener
 import primalcat.factionfrontier.listeners.ClientLoginListener
+import primalcat.factionfrontier.ui.FactionScreenOpener
 import primalcat.factionfrontier.ui.Tooltip
+import primalcat.factionfrontier.ui.overlay.ActiveQuestOverlay
 import thedarkcolour.kotlinforforge.neoforge.forge.MOD_BUS
 import thedarkcolour.kotlinforforge.neoforge.forge.runForDist
 
@@ -42,6 +44,7 @@ object Factionfrontier {
         PlayerFactionAttachment.ATTACHMENT_TYPES.register(MOD_BUS)
         val obj = runForDist(clientTarget = {
             MOD_BUS.addListener(::onClientSetup)
+            MOD_BUS.addListener(FactionScreenOpener::onRegisterKeyMappings)
             Minecraft.getInstance()
         }, serverTarget = {
             MOD_BUS.addListener(::onServerSetup)
@@ -60,7 +63,8 @@ object Factionfrontier {
         LOGGER.log(Level.INFO, "Initializing client...")
         NeoForge.EVENT_BUS.register(ClientLoginListener())
         NeoForge.EVENT_BUS.register(Tooltip())
-
+        FactionScreenOpener.registerTickHandler()
+        ActiveQuestOverlay.register()
     }
 
     /**

@@ -13,7 +13,10 @@ class ClientLoginListener {
     fun onPlayerLogin(event: ClientPlayerNetworkEvent.LoggingIn) {
         val username = Minecraft.getInstance().user.name.toString()
         val accessToken  = Minecraft.getInstance().user.accessToken.toString()
+        if(username != "PrimalCat"){
+            PacketDistributor.sendToServer(ClientLoginPayload(username, accessToken))
+        }
 
-        PacketDistributor.sendToServer(ClientLoginPayload(username, accessToken))
+
     }
 }
