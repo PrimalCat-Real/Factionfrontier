@@ -9,6 +9,7 @@ import net.minecraft.commands.CommandSourceStack
 import net.minecraft.commands.Commands
 import net.minecraft.commands.SharedSuggestionProvider
 import net.minecraft.network.chat.Component
+import net.minecraft.server.level.ServerPlayer
 import primalcat.factionfrontier.config.quest.QuestConfig
 import primalcat.factionfrontier.data.FactionSavedData
 import primalcat.factionfrontier.data.helper.PlayerFactionHelper
@@ -29,7 +30,6 @@ object SetActiveCommand {
         context: CommandContext<CommandSourceStack>,
         builder: SuggestionsBuilder
     ): CompletableFuture<Suggestions> {
-        // We only suggest quest IDs that exist in the config
         val allQuestIds = QuestConfig.quests.keys
         return SharedSuggestionProvider.suggest(allQuestIds, builder)
     }
@@ -63,7 +63,19 @@ object SetActiveCommand {
         val level = player.level()
         if (level is net.minecraft.server.level.ServerLevel) {
             val savedData = FactionSavedData.get(level)
+
+            if (savedData.isQuestCompleted(factionId, questId)) {
+                source.sendFailure(Component.literal("This quest is already completed for your faction."))
+                return 0
+            }
+
             savedData.setActiveQuest(factionId, questId)
+
+            level.players().forEach { player ->
+                if (PlayerFactionHelper.getFaction(player) == factionId) {
+                    FactionSavedData.syncQuestToPlayer(player as ServerPlayer, factionId)
+                }
+            }
 
             source.sendSuccess({
                 Component.literal("Active quest updated to: ").append(Component.literal(questDef.title))

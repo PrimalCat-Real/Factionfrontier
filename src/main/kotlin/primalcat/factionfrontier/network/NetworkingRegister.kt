@@ -7,9 +7,11 @@ import net.neoforged.neoforge.network.registration.PayloadRegistrar
 import primalcat.factionfrontier.Factionfrontier
 import primalcat.factionfrontier.network.handler.ClientLoginHandler
 import primalcat.factionfrontier.network.handler.SelectFactionHandler
+import primalcat.factionfrontier.network.handler.SyncActiveQuestHandler
 import primalcat.factionfrontier.network.handler.SyncFactionHandler
 import primalcat.factionfrontier.network.payload.ClientLoginPayload
 import primalcat.factionfrontier.network.payload.SelectFactionPayload
+import primalcat.factionfrontier.network.payload.SyncActiveQuestPayload
 import primalcat.factionfrontier.network.payload.SyncFactionPayload
 
 
@@ -20,6 +22,11 @@ object NetworkingRegister {
         val registrar: PayloadRegistrar = event.registrar("1")
 
 
+        registrar.playToClient(
+            SyncActiveQuestPayload.TYPE,
+            SyncActiveQuestPayload.STREAM_CODEC,
+            SyncActiveQuestHandler::handle
+        )
 
         registrar.playToServer(
             SelectFactionPayload.TYPE,

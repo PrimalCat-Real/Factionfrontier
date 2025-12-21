@@ -16,6 +16,7 @@ import primalcat.factionfrontier.commands.FactionCommand
 import primalcat.factionfrontier.data.attachment.PlayerFactionAttachment
 import primalcat.factionfrontier.listeners.ActionListener
 import primalcat.factionfrontier.listeners.ClientLoginListener
+import primalcat.factionfrontier.listeners.ServerLoginListener
 import primalcat.factionfrontier.ui.FactionScreenOpener
 import primalcat.factionfrontier.ui.Tooltip
 import primalcat.factionfrontier.ui.overlay.ActiveQuestOverlay
@@ -78,6 +79,7 @@ object Factionfrontier {
     fun onCommonSetup(event: FMLCommonSetupEvent) {
         NeoForge.EVENT_BUS.register(ActionListener())
         NeoForge.EVENT_BUS.register(FactionCommand())
+        NeoForge.EVENT_BUS.register(ServerLoginListener())
         LOGGER.log(Level.INFO, "Hello! This is working!")
     }
 }

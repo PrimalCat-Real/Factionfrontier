@@ -10,9 +10,11 @@ import com.mojang.brigadier.suggestion.SuggestionsBuilder
 import net.minecraft.commands.CommandSourceStack
 import net.minecraft.commands.Commands
 import net.minecraft.commands.SharedSuggestionProvider
+import net.minecraft.server.level.ServerPlayer
 import primalcat.factionfrontier.config.HardcodedConfig
 import primalcat.factionfrontier.config.quest.QuestConfig
 import primalcat.factionfrontier.data.FactionSavedData
+import primalcat.factionfrontier.data.helper.PlayerFactionHelper
 import primalcat.factionfrontier.utils.TextUtil
 import java.util.concurrent.CompletableFuture
 
@@ -78,6 +80,17 @@ object SetFactionQuestCommand {
             return 0
         }
 
+        if (savedData.isQuestCompleted(factionId, questId)) {
+            source.sendFailure(
+                TextUtil.parse(
+                    "<red>Ошибка: Квест <bold>'$questId'</bold> уже выполнен для фракции <yellow>'$factionId'</yellow>.</red>",
+                    registries
+                )
+            )
+            return 0
+        }
+
+
         val success = savedData.setActiveQuest(factionId, questId)
 
         if (success) {
@@ -87,6 +100,11 @@ object SetFactionQuestCommand {
                     registries
                 )
             }, true)
+            level.players().forEach { player ->
+                if (PlayerFactionHelper.getFaction(player) == factionId) {
+                    FactionSavedData.syncQuestToPlayer(player as ServerPlayer, factionId)
+                }
+            }
             return 1
         } else {
             source.sendFailure(TextUtil.parse("<red>Неизвестная ошибка при сохранении данных.</red>", registries))

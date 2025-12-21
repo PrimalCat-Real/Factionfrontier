@@ -4,6 +4,58 @@ object HardcodedConfig {
 
     // Rule Sets
     val ruleSets = mapOf(
+        "malumn_basic" to RuleSet(
+            items = listOf(
+                "malum:spirit_altar",
+                "malum:runewood_item_pedestal",
+                "malum:crude_scythe",
+                "malum:ring_of_esoteric_spoils",
+                "malum:gluttonous_brooch",
+                "malum:glass_brooch",
+                "malum:runic_brooch",
+                "malum:elaborate_brooch",
+                "malum:ornate_necklace",
+                "malum:ornate_ring",
+                "malum:gilded_belt",
+                "malum:gilded_ring",
+                "malum:ring_of_curative_talent",
+                "malum:ring_of_arcane_prowess",
+                "malum:ring_of_manaweaving",
+                "malum:ring_of_alchemical_mastery",
+                "malum:ring_of_desperate_voracity",
+                "malum:ring_of_the_hoarder",
+                "malum:ring_of_the_demolitionist",
+                "malum:belt_of_the_starved",
+                "malum:ring_of_the_rising_edge",
+                "malum:belt_of_the_prospector",
+                "malum:belt_of_the_magebane",
+                "malum:ring_of_the_howling_maelstrom",
+                "malum:totemic_staff",
+                "malum:tuning_fork",
+                "malum:concentrated_gluttony",
+                "malum:necklace_of_blissful_harmony",
+                "malum:necklace_of_the_narrow_edge",
+                "malum:necklace_of_the_mystic_mirror",
+                "malum:lamplighters_tongs",
+                "malum:artificers_claw",
+                "malum:soul_stained_steel_*"
+            ),
+            blocks = listOf(
+
+            ),
+        ),
+        "malumn_advanced" to RuleSet(
+            items = listOf(
+                "malum:runic_workbench",
+                "malum:waveform_runewood_totem_base",
+                "malum:runewood_obelisk",
+                "malum:runewood_totem_base"
+            ),
+            blocks = listOf(
+
+            ),
+        ),
+
         "ars_nouveau_basic" to RuleSet(
             items = listOf(
                 "ars_nouveau:novice_spell_book",
@@ -14,14 +66,11 @@ object HardcodedConfig {
                 "ars_nouveau:source_jar",
                 "ars_nouveau:arcane_pedestal"
             ),
-            crafting = listOf(
-                "ars_nouveau:novice_spell_book"
-            )
         ),
         "apprentice_mage" to RuleSet(
-            includes = listOf("ars_nouveau_basic",),
+            includes = listOf("malumn_basic",),
             items = listOf(
-                "ars_nouveau:apprentice_spell_book"
+
             )
         ),
         "create_basic_automation" to RuleSet(
@@ -43,6 +92,14 @@ object HardcodedConfig {
                 "create:contraption_controls",
                 "create:sprinkler",
                 "sliceanddice:slicer",
+                "create:blaze_burner",
+                "create:mechanical_mixer",
+                "create:mechanical_harvester",
+                "create:mechanical_bearing",
+                "create:windmill_bearing",
+                "create:gantry_shaft",
+                "create:super_glue",
+
             ),
             blocks = listOf(
                 "create:smart_chute",
@@ -62,16 +119,26 @@ object HardcodedConfig {
                 "create:contraption_controls",
                 "sliceanddice:sprinkler",
                 "sliceanddice:slicer",
+                "create:blaze_burner",
+                "create:mechanical_mixer",
+                "create:mechanical_harvester",
+                "create:mechanical_bearing",
+                "create:windmill_bearing",
+                "create:gantry_shaft",
+                "create:super_glue",
+
             )
         ),
 
         "apprentice_tech" to RuleSet(
             includes = listOf("create_basic_automation"),
             items = listOf(
-                "exposure:*"
+                "exposure:*",
+                "create_bic_bit:*"
             ),
             blocks = listOf(
-                "exposure:*"
+                "exposure:*",
+                "create_bic_bit:*"
             )
         ),
 
@@ -87,7 +154,11 @@ object HardcodedConfig {
                 "create:redstone_requester",
                 "create:factory_gauge",
                 "create:display_link",
-                "create:cardboard_package_*"
+                "create:cardboard_package_*",
+                "create:chain_conveyor",
+                "create_connected:item_silo",
+                "create_connected:inventory_access_port",
+                "create_connected:inventory_bridge",
             ),
             blocks = listOf(
                 "create:item_vault",
@@ -126,6 +197,8 @@ object HardcodedConfig {
                 "create:netherite_diving_boots",
                 "create:copper_diving_boots",
                 "dndesires:hydraulic_press",
+                "create:mechanical_pump",
+                "create:hose_pulley",
             ),
             blocks = listOf(
                 "create:fluid_tank",
@@ -145,24 +218,30 @@ object HardcodedConfig {
                 "extra_gauges:*_gauge",
                 "extra_gauges:*_gauge",
                 "dndesires:hydraulic_press",
+                "create:mechanical_pump",
+                "create:hose_pulley",
             )
         ),
 
         "suburbs_tech" to RuleSet(
             includes = listOf("create_packages", "apprentice_tech", "create_fluids"),
             items = listOf(
+                "extra_gauges:*",
+                "createterminal:*"
             ),
             blocks = listOf(
+                "extra_gauges:*",
+                "createterminal:*"
             )
         ),
 
         "mechanic_tech" to RuleSet(
             includes = listOf("suburbs_tech", "create_train", "create_fishing"),
             items = listOf(
-                "exposure:*"
+                "create_connected:fan_*"
             ),
             blocks = listOf(
-                "exposure:*"
+
             )
         ),
         "create_fishing" to RuleSet(
@@ -230,12 +309,12 @@ object HardcodedConfig {
         "inventor_tech" to RuleSet(
             includes = listOf("engineer_tech"),
             items = listOf(
-                "dndecor:stepped_lever",
-                "dndecor:stirling_engine",
-                "dndecor:industrial_fan",
-                "dndecor:handheld_saw",
-                "dndecor:handheld_drill",
-                "dndecor:gatling_breaker",
+                "dndesire:stepped_lever",
+                "dndesire:stirling_engine",
+                "dndesire:industrial_fan",
+                "dndesire:handheld_saw",
+                "dndesire:handheld_drill",
+                "dndesire:gatling_breaker",
                 "create_jetpack:netherite_jetpack",
                 "create_jetpack:jetpack",
             ),

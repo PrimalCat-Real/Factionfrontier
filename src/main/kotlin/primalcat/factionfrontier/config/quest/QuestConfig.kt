@@ -12,12 +12,13 @@ object QuestConfig {
             factionId = "technicians",
             type = QuestType.GLOBAL,
             requirements = listOf(
-                QuestRequirement("minecraft:iron_ingot", 64)
+                QuestRequirement("minecraft:iron_ingot", 64),
+                QuestRequirement("minecraft:gold_ingot", 1000)
             ),
 
             reward = StructureReward(
-                structureId = "factionfrontier:tech_barracks",
-                targetPos = BlockPos(0, 100, 0),
+                structureId = "minecraft:tech_barracks",
+                targetPos = BlockPos(0, 1, 0),
                 structureName = "Казармы",
                 buildingId = "tech_barracks_built"
             )

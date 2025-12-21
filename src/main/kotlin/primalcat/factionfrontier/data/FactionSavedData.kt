@@ -4,7 +4,15 @@ import net.minecraft.core.HolderLookup
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.nbt.ListTag
 import net.minecraft.server.level.ServerLevel
+import net.minecraft.server.level.ServerPlayer
+import net.minecraft.world.entity.player.Player
 import net.minecraft.world.level.saveddata.SavedData
+import net.neoforged.neoforge.network.PacketDistributor
+import primalcat.factionfrontier.config.quest.QuestConfig
+import primalcat.factionfrontier.data.client.ClientRequirement
+import primalcat.factionfrontier.data.helper.PlayerFactionHelper
+import primalcat.factionfrontier.network.payload.SyncActiveQuestPayload
+import kotlin.collections.remove
 
 class FactionSavedData private constructor() : SavedData() {
     companion object {
@@ -75,6 +83,44 @@ class FactionSavedData private constructor() : SavedData() {
                 DATA_NAME
             )
         }
+
+
+        fun syncQuestToPlayer(player: ServerPlayer, factionId: String){
+            val savedData = get(player.serverLevel())
+            val factionData = savedData.getFaction(factionId)
+
+            if(factionData?.activeQuestId != null){
+                val questId = factionData.activeQuestId!!
+                val questDefinition = QuestConfig.getQuest(questId)
+
+                if(questDefinition != null){
+                    val clientRequirement = questDefinition.requirements.map {
+                            requirement ->
+                        val current = savedData.getGlobalQuestProgress(factionId, questId, requirement.itemId)
+                        ClientRequirement(
+                            requirement.itemId,
+                            current,
+                            requirement.amount
+                        )
+                    }
+
+                    val packet = SyncActiveQuestPayload(
+                        questId,
+                        questDefinition.title,
+                        clientRequirement
+                    )
+
+                    PacketDistributor.sendToPlayer(player, packet)
+                    return
+                }
+            }
+            PacketDistributor.sendToPlayer(
+                player,
+                SyncActiveQuestPayload("", "", emptyList())
+            )
+        }
+
+
     }
 
     private val factions = mutableListOf<FactionData>()
@@ -180,6 +226,8 @@ class FactionSavedData private constructor() : SavedData() {
     fun getActiveQuest(factionId: String): String? {
         return getFaction(factionId)?.activeQuestId
     }
+
+
 }
 
 data class FactionData(
